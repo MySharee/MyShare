@@ -12,13 +12,15 @@ MyShare is an open-source, easily deployable, universal clipboard service design
 - [Contributing](#-contributing)
 
 ## ℹ️ Features
- - Deployable and easily hostable with registration configurations
+ - Deployable and easily hostable!
+ - Registration configuration, turn on/off registration
  - Private notes and instance notes, easily share things to everyone
  - ShareX support
  - File uploading and sharing
+ - Decaying notes that self destruct after a certain time
+ - Tag system 
  - Discord Rich Embeds
  - Intuitive administration panel
- - Secure authentication
  - Account recovery
 
 ## 📩 Installation
