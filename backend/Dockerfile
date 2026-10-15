@@ -8,6 +8,7 @@ RUN corepack enable && pnpm install --frozen-lockfile
 COPY tsconfig.json ./
 COPY src ./src
 RUN pnpm build
+RUN cp -r src/db/migrations dist/db/migrations
 
 FROM node:24-alpine
 
