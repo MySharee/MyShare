@@ -26,7 +26,7 @@
 
         try {
             if (authType === 'register') {
-                const response = await fetch('/api/users', {
+                const response = await fetch('/api/auth/register', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -35,20 +35,25 @@
                 });
 
                 if (!response.ok) {
-                    if (response.status === 400) {
+                    try {
                         const errorData = await response.json();
-                        traceback = `Error: ${errorData.error}`;
-                    } else {
+                        traceback = `Error: ${errorData.error || response.statusText}`;
+                    } catch {
                         traceback = `Error: ${response.status} ${response.statusText}`;
                     }
                     return;
                 }
 
                 const responseData = await response.json();
-                localStorage.setItem('token', responseData.token);
+                if (responseData.token) {
+                    localStorage.setItem('token', responseData.token);
+                }
+                if (responseData.user?.id) {
+                    localStorage.setItem('userId', String(responseData.user.id));
+                }
                 goto(resolve('/'));
             } else {
-                const response = await fetch('/api/users/login', {
+                const response = await fetch('/api/auth/login', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -57,10 +62,10 @@
                 });
 
                 if (!response.ok) {
-                    if (response.status === 401) {
+                    try {
                         const errorData = await response.json();
-                        traceback = `Error: ${errorData.error}`;
-                    } else {
+                        traceback = `Error: ${errorData.error || response.statusText}`;
+                    } catch {
                         traceback = `Error: ${response.status} ${response.statusText}`;
                     }
                     return;
@@ -68,7 +73,12 @@
 
                 const data = await response.json();
 
-                localStorage.setItem('token', data.token);
+                if (data.token) {
+                    localStorage.setItem('token', data.token);
+                }
+                if (data.user?.id) {
+                    localStorage.setItem('userId', String(data.user.id));
+                }
                 goto(resolve('/'));
             }
         } catch (error) {
