@@ -6,5 +6,6 @@ export interface Note {
     file?: string;
     tags?: { text: string; color?: string }[] | string;
     author?: string;
-    visibility?: boolean;
+    isPublic?: boolean;
+    createdAt?: string;
 }

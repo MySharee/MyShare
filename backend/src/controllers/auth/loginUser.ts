@@ -1,8 +1,7 @@
 import { type Request, type Response } from 'express';
 import { eq, or } from 'drizzle-orm';
-// @ts-expect-error jsonwebtoken lacks type declarations in dependencies
-import jwt from 'jsonwebtoken';
 import { db, users } from '../../db/index';
+import { signToken } from '../../utils/jwt';
 import { verifyPassword } from '../../utils/password';
 
 export async function loginUser(req: Request, res: Response) {
@@ -12,8 +11,8 @@ export async function loginUser(req: Request, res: Response) {
             typeof email === 'string' && email
                 ? email
                 : typeof username === 'string'
-                    ? username
-                    : ''
+                  ? username
+                  : ''
         ).trim();
 
         if (!identifier || typeof password !== 'string' || !password) {
@@ -23,12 +22,7 @@ export async function loginUser(req: Request, res: Response) {
         const [user] = await db
             .select()
             .from(users)
-            .where(
-                or(
-                    eq(users.email, identifier.toLowerCase()),
-                    eq(users.username, identifier)
-                )
-            )
+            .where(or(eq(users.email, identifier.toLowerCase()), eq(users.username, identifier)))
             .limit(1);
 
         if (!user) {
@@ -44,16 +38,11 @@ export async function loginUser(req: Request, res: Response) {
             return res.status(401).json({ error: 'Invalid credentials' });
         }
 
-        const secret = process.env.JWT_SECRET || 'secret';
-        const token = jwt.sign(
-            {
-                id: user.id,
-                email: user.email,
-                username: user.username,
-            },
-            secret,
-            { expiresIn: '7d' }
-        );
+        const token = signToken({
+            id: user.id,
+            email: user.email,
+            username: user.username,
+        });
 
         res.cookie('token', token, {
             httpOnly: true,

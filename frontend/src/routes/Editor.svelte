@@ -53,42 +53,21 @@
             return;
         }
 
-        let userId = localStorage.getItem('userId');
-        if (!userId) {
-            try {
-                const userRes = await fetch('/api/email', {
-                    headers: {
-                        'Content-Type': 'application/json',
-                        authorization: token,
-                    },
-                });
-                if (userRes.ok) {
-                    const userData = await userRes.json();
-                    if (userData.userId) {
-                        userId = String(userData.userId);
-                        localStorage.setItem('userId', userId);
-                    }
-                }
-            } catch {
-                // Ignore and proceed
-            }
-        }
-
         isSubmitting = true;
 
         try {
-            const res = await fetch('/api/notes/create', {
+            const res = await fetch('/api/notes', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
-                    authorization: token,
-                    'authorization-id': userId || '',
+                    authorization: `Bearer ${token}`,
                 },
                 body: JSON.stringify({
                     title: title.trim(),
                     content: content.trim(),
                     tags,
-                    visibility: false,
+                    // Notes are shared with the instance until the editor gets a privacy toggle.
+                    isPublic: true,
                 }),
             });
 
@@ -206,8 +185,7 @@
                     id="content"
                     placeholder="Write your content..."
                     class="textarea textarea-bordered w-full max-w-3xl flex-1 resize-none"
-                    bind:value={content}
-                ></textarea>
+                    bind:value={content}></textarea>
             </div>
 
             {#if errorMessage}

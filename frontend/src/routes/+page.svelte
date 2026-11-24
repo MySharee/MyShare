@@ -16,17 +16,11 @@
 
     async function loadMyNotes() {
         const token = localStorage.getItem('token') || '';
-        const userId = localStorage.getItem('userId') || '';
         if (!token) return;
 
         try {
-            const res = await fetch('/api/notes/get', {
-                method: 'GET',
-                headers: {
-                    'Content-Type': 'application/json',
-                    authorization: token,
-                    'authorization-id': userId,
-                },
+            const res = await fetch('/api/notes/me', {
+                headers: { authorization: `Bearer ${token}` },
             });
             if (res.ok) {
                 const data = await res.json();
@@ -39,7 +33,7 @@
 
     async function loadPublicNotes() {
         try {
-            const res = await fetch('/api/notes/public');
+            const res = await fetch('/api/notes');
             if (res.ok) {
                 const data = await res.json();
                 publicNotes = data.notes || [];
@@ -76,7 +70,7 @@
 
     function handleNoteCreated(note: Note) {
         myNotes = [note, ...myNotes];
-        if (!note.visibility) {
+        if (note.isPublic) {
             publicNotes = [note, ...publicNotes];
         }
     }

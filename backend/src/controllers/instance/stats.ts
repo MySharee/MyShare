@@ -1,8 +1,10 @@
-import { NotImplementedError } from '../../utils/Error';
 import { type Request, type Response } from 'express';
+import { countUsersAndNotes } from '../../db/queries/users';
 
-export function getInstanceStats(_req: Request, _res: Response) {
-    throw new NotImplementedError('Getting instance stats is not implemented yet.');
+/** GET /api/stats — instance-wide user and note counts. */
+export async function getInstanceStats(_req: Request, res: Response) {
+    const stats = await countUsersAndNotes();
+    return res.status(200).json(stats);
 }
 
 export default getInstanceStats;

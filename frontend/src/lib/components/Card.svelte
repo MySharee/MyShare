@@ -15,20 +15,12 @@
         menuOpen = false;
 
         const token = localStorage.getItem('token');
-        const userId = localStorage.getItem('userId');
         if (!token) return;
 
         try {
-            const res = await fetch('/api/notes/delete', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    authorization: token,
-                },
-                body: JSON.stringify({
-                    noteId: note.id,
-                    userId: userId || '',
-                }),
+            const res = await fetch(`/api/notes/${note.id}`, {
+                method: 'DELETE',
+                headers: { authorization: `Bearer ${token}` },
             });
             if (res.ok) {
                 if (ondelete) {
@@ -38,7 +30,7 @@
                 }
             } else {
                 const data = await res.json().catch(() => null);
-                alert(data?.message || 'Failed to delete note.');
+                alert(data?.error || data?.message || 'Failed to delete note.');
             }
         } catch (err) {
             console.error('Failed to delete note:', err);

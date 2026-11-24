@@ -1,8 +1,7 @@
 import { type Request, type Response } from 'express';
 import { eq, or } from 'drizzle-orm';
-// @ts-expect-error jsonwebtoken lacks type declarations in dependencies
-import jwt from 'jsonwebtoken';
 import { db, users } from '../../db/index';
+import { signToken } from '../../utils/jwt';
 import { hashPassword } from '../../utils/password';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -76,16 +75,11 @@ export async function registerUser(req: Request, res: Response) {
 
         const [newUser] = await db.select().from(users).where(eq(users.id, inserted.id));
 
-        const secret = process.env.JWT_SECRET || 'secret';
-        const token = jwt.sign(
-            {
-                id: newUser.id,
-                email: newUser.email,
-                username: newUser.username,
-            },
-            secret,
-            { expiresIn: '7d' }
-        );
+        const token = signToken({
+            id: newUser.id,
+            email: newUser.email,
+            username: newUser.username,
+        });
 
         res.cookie('token', token, {
             httpOnly: true,

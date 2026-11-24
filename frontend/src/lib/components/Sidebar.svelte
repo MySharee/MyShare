@@ -19,12 +19,8 @@
         try {
             const token = localStorage.getItem('token');
             if (!token) return;
-            const res = await fetch('/api/email', {
-                method: 'GET',
-                headers: {
-                    'Content-Type': 'application/json',
-                    authorization: token,
-                },
+            const res = await fetch('/api/users/me', {
+                headers: { authorization: `Bearer ${token}` },
             });
             if (res.ok) {
                 const data = await res.json();
