@@ -41,7 +41,7 @@ importers:
     backend:
         dependencies:
             '@tailwindcss/cli':
-                specifier: ^4.0.9
+                specifier: ^4.3.3
                 version: 4.3.3
             '@types/argon2':
                 specifier: ^0.15.4
@@ -50,13 +50,13 @@ importers:
                 specifier: ^0.45.1
                 version: 0.45.1
             body-parser:
-                specifier: ^1.20.3
+                specifier: ^1.20.6
                 version: 1.20.8
             cookie-parser:
                 specifier: ^1.4.7
                 version: 1.4.7
             dotenv:
-                specifier: ^16.4.7
+                specifier: ^16.6.1
                 version: 16.6.1
             drizzle-kit:
                 specifier: ^0.31.10
@@ -65,23 +65,26 @@ importers:
                 specifier: ^0.45.2
                 version: 0.45.2(mysql2@3.24.4(@types/node@26.5.1))
             express:
-                specifier: ^4.21.2
+                specifier: ^4.22.2
                 version: 4.22.2
             jsonwebtoken:
-                specifier: ^9.0.2
+                specifier: ^9.0.3
                 version: 9.0.3
             multer:
-                specifier: ^1.4.5-lts.2
+                specifier: 1.4.5-lts.2
                 version: 1.4.5-lts.2
             mysql2:
                 specifier: ^3.24.4
                 version: 3.24.4(@types/node@26.5.1)
             nodemailer:
-                specifier: ^6.10.0
-                version: 6.10.1
+                specifier: ^10.0.10
+                version: 10.6.3
             path:
                 specifier: ^0.12.7
                 version: 0.12.7
+            qs:
+                specifier: 6.16.0
+                version: 6.16.0
         devDependencies:
             '@types/cookie-parser':
                 specifier: ^1.4.10
@@ -96,7 +99,7 @@ importers:
                 specifier: ^5.0.0
                 version: 5.0.0(vitest@5.0.0)
             daisyui:
-                specifier: ^5.6.18
+                specifier: ^5.7.28
                 version: 5.7.32
             nodemon:
                 specifier: ^3.1.14
@@ -105,7 +108,7 @@ importers:
                 specifier: ^7.2.2
                 version: 7.2.2
             tailwindcss:
-                specifier: ^4.0.9
+                specifier: ^4.3.3
                 version: 4.3.3
             ts-node:
                 specifier: ^10.9.2
@@ -2294,6 +2297,7 @@ packages:
                 integrity: sha512-skm+/WCjkGqCQxF7FG1LuZXM5yvbFjgbfiCGsud2oLgaDhh6b6dbH0b1EkghbM+xx4Bj8Ape+KKgixoIlWZicQ==,
             }
         engines: { node: '>=16.17.0' }
+        deprecated: This version has a bug in hash encoding and generates invalid hashes, please update to v0.45.2 or later
 
     argparse@2.0.1:
         resolution:
@@ -4135,12 +4139,12 @@ packages:
             }
         hasBin: true
 
-    nodemailer@6.10.1:
+    nodemailer@10.6.3:
         resolution:
             {
-                integrity: sha512-Z+iLaBGVaSjbIzQ4pX6XV41HrooLsQ10ZWPUehGmuantvzWoDVBnmsdUcOIDM1t+yPor5pDhVlDESgOMEGxhHA==,
+                integrity: sha512-Dv3Q5hYfKOhVzrs6NeJDJm29wurE9pgoVLu7u/o7yvyRQxh1TFTVMPmBtgAZA7SS3SP2nC3RcwMf7vgxlyc21g==,
             }
-        engines: { node: '>=6.0.0' }
+        engines: { node: '>=20.0.0' }
 
     nodemon@3.1.14:
         resolution:
@@ -7259,7 +7263,7 @@ snapshots:
 
     node-gyp-build@4.8.4: {}
 
-    nodemailer@6.10.1: {}
+    nodemailer@10.6.3: {}
 
     nodemon@3.1.14:
         dependencies:
