@@ -28,4 +28,10 @@ jobs:
 
             - name: Deploy compose
               run: |
-                  sudo docker compose -f /opt/MyShare/compose.yml up -d
+                  sudo docker compose -f /opt/MyShare/compose.yml up -d --wait --wait-timeout 180
+
+            - name: Show container logs
+              if: failure()
+              run: |
+                  sudo docker compose -f /opt/MyShare/compose.yml ps
+                  sudo docker compose -f /opt/MyShare/compose.yml logs --tail=100 backend frontend

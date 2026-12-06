@@ -21,12 +21,24 @@ services:
             context: .
             dockerfile: frontend/Dockerfile
         restart: unless-stopped
+        healthcheck:
+            test: ['CMD', 'wget', '-q', '--spider', 'http://127.0.0.1:3000/']
+            interval: 10s
+            timeout: 5s
+            retries: 5
+            start_period: 30s
 
     backend:
         build:
             context: .
             dockerfile: backend/Dockerfile
         restart: unless-stopped
+        healthcheck:
+            test: ['CMD', 'wget', '-q', '--spider', 'http://127.0.0.1:8000/api/health']
+            interval: 10s
+            timeout: 5s
+            retries: 5
+            start_period: 60s
         depends_on:
             db:
                 condition: service_healthy
