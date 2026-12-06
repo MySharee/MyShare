@@ -29,7 +29,7 @@
         "@tailwindcss/cli": "^4.3.3",
         "@types/argon2": "^0.15.4",
         "argon2": "^0.45.1",
-        "body-parser": "^1.20.6",
+        "body-parser": "^1.20.9",
         "cookie-parser": "^1.4.7",
         "dotenv": "^16.6.1",
         "drizzle-kit": "^0.31.10",
@@ -38,16 +38,16 @@
         "jsonwebtoken": "^9.0.3",
         "multer": "1.4.5-lts.2",
         "mysql2": "^3.24.4",
-        "nodemailer": "^10.0.10",
+        "nodemailer": "^10.6.3",
         "path": "^0.12.7",
-        "qs": "6.16.0"
+        "qs": "6.17.1"
     },
     "devDependencies": {
         "@types/cookie-parser": "^1.4.10",
         "@types/express": "^5.0.6",
         "@types/node": "^26.5.1",
         "@vitest/coverage-v8": "^5.0.0",
-        "daisyui": "^5.7.28",
+        "daisyui": "^5.7.32",
         "nodemon": "^3.1.14",
         "supertest": "^7.2.2",
         "tailwindcss": "^4.3.3",
