@@ -1,22 +1,27 @@
-FROM node:24-alpine AS build
+FROM node:24-alpine AS base
 
-WORKDIR /app
+RUN corepack enable
 
-COPY package.json pnpm-lock.yaml ./
-RUN corepack enable && pnpm install --frozen-lockfile
+WORKDIR /repo
 
-COPY . .
-RUN pnpm run build
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+COPY backend/package.json backend/
+COPY frontend/package.json frontend/
 
+FROM base AS build
 
-FROM node:24-alpine
+RUN pnpm install --frozen-lockfile --filter frontend
 
-WORKDIR /app
+COPY frontend frontend
+RUN pnpm --filter frontend build
 
-COPY --from=build /app/build ./build
-COPY --from=build /app/package.json /app/pnpm-lock.yaml ./
+FROM base
 
-RUN corepack enable && pnpm install --frozen-lockfile --prod
+RUN pnpm install --frozen-lockfile --prod --filter frontend --ignore-scripts
+
+COPY --from=build /repo/frontend/build frontend/build
+
+WORKDIR /repo/frontend
 
 ENV NODE_ENV=production
 ENV HOST=0.0.0.0

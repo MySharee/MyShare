@@ -1,0 +1,33 @@
+name: Docker smoke test
+
+on:
+    pull_request:
+        branches: [master, dev]
+
+jobs:
+    docker-smoke-test:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+
+            - name: Build images
+              run: docker compose build
+
+            - name: Start stack on a fresh database
+              run: docker compose up -d --wait --wait-timeout 300
+
+            - name: Check API health through the proxy
+              run: curl -fsS http://localhost/api/health
+
+            - name: Check frontend through the proxy
+              run: curl -fsS -o /dev/null http://localhost/
+
+            - name: Show container logs
+              if: failure()
+              run: |
+                  docker compose ps
+                  docker compose logs --tail=200
+
+            - name: Tear down
+              if: always()
+              run: docker compose down -v

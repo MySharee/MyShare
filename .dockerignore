@@ -1,0 +1,12 @@
+**/node_modules
+**/npm-debug.log
+**/.env
+**/.env.*
+!.env.example
+.git
+.github
+**/.svelte-kit
+frontend/build
+backend/dist
+backend/uploads
+backend/legacy
