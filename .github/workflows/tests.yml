@@ -19,6 +19,17 @@ jobs:
 
             - run: pnpm install --frozen-lockfile
 
+            - name: Check database migrations
+              working-directory: backend
+              run: |
+                  pnpm exec drizzle-kit check
+                  pnpm exec drizzle-kit generate
+                  if [ -n "$(git status --porcelain src/db)" ]; then
+                      echo "::error::schema.ts has changes without a migration. Run 'pnpm db:generate' and commit the result."
+                      git status --porcelain src/db
+                      exit 1
+                  fi
+
             - name: Test Backend
               run: pnpm run test:backend
 
