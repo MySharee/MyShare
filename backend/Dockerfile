@@ -1,23 +1,29 @@
-FROM node:24-alpine as build
+FROM node:24-alpine AS base
 
-WORKDIR /app
+RUN corepack enable
+
+WORKDIR /repo
 
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
-RUN corepack enable && pnpm install --frozen-lockfile
+COPY backend/package.json backend/
+COPY frontend/package.json frontend/
 
-COPY tsconfig.json ./
-COPY src ./src
-RUN pnpm build
-RUN cp -r src/db/migrations dist/db/migrations
+FROM base AS build
 
-FROM node:24-alpine
+RUN pnpm install --frozen-lockfile --filter backend
 
-WORKDIR /app
+COPY backend/tsconfig.json backend/
+COPY backend/src backend/src
+RUN pnpm --filter backend build
+RUN cp -r backend/src/db/migrations backend/dist/db/migrations
 
-COPY --from=build /app/dist ./dist
-COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+FROM base
 
-RUN corepack enable && pnpm install --frozen-lockfile --prod
+RUN pnpm install --frozen-lockfile --prod --filter backend
+
+COPY --from=build /repo/backend/dist backend/dist
+
+WORKDIR /repo/backend
 
 ENV NODE_ENV=production
 ENV PORT=8000

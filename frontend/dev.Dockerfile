@@ -1,11 +1,17 @@
 FROM node:24-alpine
 
-WORKDIR /app
+RUN corepack enable
 
-COPY package.json pnpm-lock.yaml ./
-RUN corepack enable && pnpm install --frozen-lockfile
+WORKDIR /repo
 
-COPY . .
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+COPY backend/package.json backend/
+COPY frontend/package.json frontend/
+RUN pnpm install --frozen-lockfile --filter frontend
+
+COPY frontend frontend
+
+WORKDIR /repo/frontend
 
 EXPOSE 5173
 
